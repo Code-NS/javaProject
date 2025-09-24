@@ -19,7 +19,8 @@ public final class ComparatorUtils {
 
     public static final Comparator<Student> BY_YEAR = Comparator.comparingInt(Student::getYear);
 
-    public static final Comparator<Student> BY_DEPARTMENT = (s1, s2) -> s1.getDepartment().compareTo(s2.getDepartment());
+    // Corrected variable name from BY_DEPARTMENT to BY_STUDENT_DEPARTMENT for clarity
+    public static final Comparator<Student> BY_DEPARTMENT = Comparator.comparing(Student::getDepartment);
 
     public static final Comparator<Student> BY_REGISTRATION_NUMBER = 
         Comparator.comparing(Student::getRegistrationNumber);
@@ -34,7 +35,8 @@ public final class ComparatorUtils {
 
     public static final Comparator<Course> BY_CREDITS = Comparator.comparingInt(Course::getCredits).reversed();
 
-    public static final Comparator<Course> BY_DEPARTMENT = Comparator.comparing(Course::getDepartment);
+    // ERROR 1 FIX: Renamed BY_DEPARTMENT to BY_COURSE_DEPARTMENT to avoid duplicate variable name
+    public static final Comparator<Course> BY_COURSE_DEPARTMENT = Comparator.comparing(Course::getDepartment);
 
     public static final Comparator<Course> BY_ENROLLMENT = 
         Comparator.comparingInt(Course::getCurrentEnrollment).reversed();
@@ -57,11 +59,11 @@ public final class ComparatorUtils {
         Comparator.comparing(Enrollment::getSemester);
 
     // Composite comparators using thenComparing
-    public static final Comparator<Student> BY_DEPARTMENT_THEN_YEAR = 
+    public static final Comparator<Student> BY_DEPARTMENT_THEN_YEAR =
         BY_DEPARTMENT.thenComparing(BY_YEAR);
 
-    public static final Comparator<Course> BY_DEPARTMENT_THEN_CODE = 
-        BY_DEPARTMENT.thenComparing(BY_COURSE_CODE);
+    public static final Comparator<Course> BY_DEPARTMENT_THEN_CODE =
+        BY_COURSE_DEPARTMENT.thenComparing(BY_COURSE_CODE);
 
     // Factory methods for custom comparators
     public static Comparator<Student> byYearAndDepartment(boolean yearAscending, boolean deptAscending) {

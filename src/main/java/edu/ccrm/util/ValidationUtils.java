@@ -10,15 +10,15 @@ public final class ValidationUtils {
 
     // Email validation pattern
     private static final Pattern EMAIL_PATTERN = 
-        Pattern.compile("^[A-Za-z0-9+_.-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})$");
+        Pattern.compile("^[A-Za-z0-9+_.-]+@([A-Za-z0-9.-]+\\.[A-Za-z]{2,})$");
 
     // Course code pattern (e.g., CS101, MATH201)
     private static final Pattern COURSE_CODE_PATTERN = 
-        Pattern.compile("^[A-Z]{2,5}\d{3}$");
+        Pattern.compile("^[A-Z]{2,5}\\d{3}$");
 
     // Registration number pattern (e.g., 2023CSE001)
     private static final Pattern REG_NUMBER_PATTERN = 
-        Pattern.compile("^\d{4}[A-Z]{3}\d{3}$");
+        Pattern.compile("^\\d{4}[A-Z]{3}\\d{3}$");
 
     // Private constructor to prevent instantiation
     private ValidationUtils() {
